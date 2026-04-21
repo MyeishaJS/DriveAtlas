@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Drive Atlas</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+
+    background: radial-gradient(
+        circle at 30% 30%,
+        #60a5fa,
+        #1e3a8a,
+        #14532d,
+        #020617
+    );
+
+    background-size: 200% 200%;
+    animation: planetMove 12s ease-in-out infinite;
+}
+
+@keyframes planetMove {
+    0% { background-position: 20% 30%; }
+    50% { background-position: 80% 70%; }
+    100% { background-position: 20% 30%; }
+}
+
+/* INTRO */
+#intro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+header h1 {
+    font-size: 64px;
+    margin: 0;
+    background: linear-gradient(90deg, #fff, #38bdf8, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.enter-btn {
+    margin-top: 30px;
+    padding: 14px 34px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #38bdf8, #60a5fa);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* WARP */
+@keyframes warpOut {
+    100% {
+        transform: scale(12);
+        opacity: 0;
+        filter: blur(10px);
+    }
+}
+
+#intro.warp-out {
+    animation: warpOut 900ms forwards;
+}
+
+/* HOME */
+#home {
+    display: none;
+    height: 100vh;
+}
+
+/* NAV */
+nav {
+    background: rgba(30, 41, 59, 0.85);
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* MAIN */
+main {
+    text-align: center;
+    padding: 40px;
+}
+
+/* GLOBE */
+.globe-container {
+    margin-top: 60px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: 1s;
+}
+
+#home.active .globe-container {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.globe-container img {
+    width: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(56,189,248,0.7);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>Drive Atlas</h1>
+    <button class="enter-btn" onclick="enterSite()">Enter</button>
+</div>
+
+<!-- HOME -->
+<div id="home">
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="cars.html">Cars</a>
+    <a href="#">Country</a>
+    <a href="#">Login</a>
+    <a href="#">Contact</a>
+</nav>
+
+<main>
+    <h2>Explore the World of Cars</h2>
+    <p>Your journey starts here.</p>
+
+    <div class="globe-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg">
+    </div>
+</main>
+
+</div>
+
+<script>
+function enterSite() {
+    const intro = document.getElementById('intro');
+    const home = document.getElementById('home');
+
+    intro.classList.add('warp-out');
+
+    setTimeout(() => {
+        intro.style.display = 'none';
+        home.style.display = 'block';
+        home.classList.add('active');
+    }, 900);
+}
+</script>
+
+</body>
+</html>

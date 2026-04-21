@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>Drive Atlas - Contact</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            color: white;
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 30%, #60a5fa, #1e3a8a, #14532d, #020617);
+        }
+
+        nav {
+            background: rgba(30, 41, 59, 0.85);
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            text-align: center;
+            padding: 40px;
+        }
+
+        input, textarea {
+            width: 260px;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        .success {
+            margin-top: 20px;
+            color: #34d399;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="cars.xhtml">Cars</a>
+    <a href="country.xhtml">Country</a>
+    <a href="login.xhtml">Login</a>
+    <a href="contact.xhtml">Contact</a>
+</nav>
+
+<main>
+    <h2>Contact Us 📩</h2>
+
+    <h:form>
+
+        <h:inputText value="#{contactBean.name}" 
+                     placeholder="Your Name" /><br/>
+
+        <h:inputText value="#{contactBean.email}" 
+                     placeholder="Your Email" /><br/>
+
+        <h:inputTextarea value="#{contactBean.message}" 
+                         placeholder="Your Message" /><br/>
+
+        <h:commandButton value="Send Message"
+                         action="#{contactBean.send}" />
+
+    </h:form>
+
+    <h:panelGroup rendered="#{contactBean.sent}">
+        <div class="success">
+            ✅ Message sent successfully!
+        </div>
+    </h:panelGroup>
+
+</main>
+
+</h:body>
+</html>
